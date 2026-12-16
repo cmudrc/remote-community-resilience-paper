@@ -453,13 +453,13 @@ def random_impacts(T_points_list, repository_name):
 
     # Household size = 1
     plt.plot(impact_level, B_m_list1, marker = 'o', linestyle = '-', color = 'red', label = 'Household Size = 1')
-    # plt.errorbar(impact_level, B_m_list1, B_std_list1, fmt='o',capsize=5, color = 'red')
+    plt.errorbar(impact_level, B_m_list1, B_std_list1, fmt='o',capsize=5, color = 'red')
     # Household size = 5
     plt.plot(impact_level, B_m_list5, marker = 'o', linestyle = '-', color = 'green', label = 'Household Size = 5')
-    # plt.errorbar(impact_level, B_m_list5, B_std_list5, fmt='o',capsize=5, color = 'green')
+    plt.errorbar(impact_level, B_m_list5, B_std_list5, fmt='o',capsize=5, color = 'green')
     # Household size = 10
     plt.plot(impact_level, B_m_list10, marker = 'o', linestyle = '-', color = 'blue', label = 'Household Size = 10')
-    # plt.errorbar(impact_level, B_m_list10, B_std_list10, fmt='o',capsize=5, color = 'blue')
+    plt.errorbar(impact_level, B_m_list10, B_std_list10, fmt='o',capsize=5, color = 'blue')
 
     # plt.yscale('log')
     plt.yticks(b_scale)
