@@ -74,11 +74,10 @@ def draw_series(ax, s, color, marker, name):
     half = np.array([seed_ci(curves[:, i], LEVEL)[1] for i in range(len(x))])
     ax.fill_between(x, mean - half, mean + half, color=color, alpha=0.18, linewidth=0)
 
-    pct = int(round(LEVEL * 100))
-    d = s["days_per_run"]
+    sample_sizes = ", ".join(map(str, s["days_per_run"]))
     label = (
         f"{name}: a = {s['a_mean']:.1f} [{s['a_low']:.1f}, {s['a_high']:.1f}]\n"
-        f"{min(d)}–{max(d)} days/run, R² = {s['r2_mean']:.2f}"
+        f"n = ({sample_sizes}), R² = {s['r2_mean']:.2f}"
     )
     ax.plot(x, mean, color=color, linewidth=1.8, label=label)
 

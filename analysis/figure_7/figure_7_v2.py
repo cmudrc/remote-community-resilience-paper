@@ -70,7 +70,7 @@ def plot(table, orientation, show_ci):
         for hh in HOUSEHOLD_SIZES:
             d = table[(table.impact_type == impact_type) & (table.household_size == hh)]
             style = dict(color=HOUSEHOLD_COLORS[hh], marker=HOUSEHOLD_MARKERS[hh],
-                         linestyle="-", label=f"Household Size = {hh}")
+                         linestyle="--", linewidth=1.0, label=f"Household Size = {hh}")
             if not show_ci:
                 ax.plot(list(d.impact_level), d.abs_a_mean, **style)
                 continue
